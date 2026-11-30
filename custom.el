@@ -100,7 +100,7 @@
       (file+head "roam-personal/%<%y%m%d_>${slug}.org" "#+TITLE: ${title}\12#+TODO: TODO | DONE\12\12")
       :unnarrowed t)
      ("W" "work weekly" plain "%?" :if-new
-      (file+head "roam-pilot/%<%y%m%d_>${slug}.org" "#+TITLE: ${title}\12#+TODO: TODO WAIT | DONE\12\12%(gpc/gen-weekly monday-tv)\12")
+      (file+head "roam-pilot/%<%y%m%d_>weekly.org" "#+TITLE: ${title}\12#+TODO: TODO WAIT | DONE\12\12%(gpc/gen-weekly monday-tv)\12")
       :unnarrowed t)
      ("P" "personal monthly" plain "%?" :if-new
       (file+head "roam-personal/%<%y%m%d_>${slug}.org" "#+TITLE: ${title}\12#+TODO: IDEA TODO NOW BLOCKED | DONE\12\12%(gpc/gen-monthly)\12")
