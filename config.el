@@ -1409,3 +1409,9 @@ and remove blank lines."
         (delete-region beg end)
         (goto-char beg)
         (insert text)))))
+
+;; GUI Emacs serves emacsclient31 (socket name "doom31").
+(setq server-name "doom31")
+(unless (daemonp)
+  (require (quote server))
+  (unless (server-running-p) (server-start)))
