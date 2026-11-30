@@ -808,7 +808,31 @@ or, if already there, under the first 2nd-level heading of the previous 1st-leve
 (setq gpc/health-journal-file "~/org/roam/roam-stem/240515_health_journal.org")
 (setq gpc/love-journal-file "~/org/roam/roam-personal/240519_love_journal.org")
 
-(use-package! org-protocol)
+(use-package! org-protocol
+  :config
+  ;; org-protocol URLs arrive via the OrgProtocolClient.app handler, whose
+  ;; final step is `tell application "Emacs" to activate'.  With more than one
+  ;; process sharing bundle id org.gnu.Emacs (the visible GUI Emacs plus the
+  ;; `--bg-daemon=doom31' instance used by ~/.local/bin/emacsclient31), that
+  ;; AppleScript event can be delivered to the background daemon, which has no
+  ;; window to raise -- so Emacs stopped coming to the front.  Have the Emacs
+  ;; instance that actually receives the link focus/raise its own frame; this
+  ;; works no matter which process the OS routes the URL to.
+  (defun gpc/org-protocol-raise-frame (fname &rest _)
+    "Raise and focus the current Emacs frame for an org-protocol request.
+Runs before the request is handled so `org-protocol://capture' prompts
+appear in a focused window."
+    (when (and (display-graphic-p)
+               (stringp fname)
+               ;; NB: the server expand-file-name's the URL first, so match
+               ;; anywhere in the string, not anchored at bol.
+               (string-match-p "org-protocol:/+" fname))
+      (ignore-errors (x-focus-frame nil))
+      (ignore-errors (raise-frame))))
+  (advice-remove 'org-protocol-check-filename-for-protocol
+                 #'gpc/org-protocol-raise-frame)
+  (advice-add 'org-protocol-check-filename-for-protocol
+              :before #'gpc/org-protocol-raise-frame))
 
 ;;;###autoload
 
