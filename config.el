@@ -1439,3 +1439,12 @@ and remove blank lines."
 (unless (daemonp)
   (require (quote server))
   (unless (server-running-p) (server-start)))
+
+(defun gpc/md-to-org (beg end)
+  "Replace the region from BEG to END, Markdown text, with its Org equivalent via pandoc."
+  (interactive "r")
+  (shell-command-on-region
+   beg end
+   "pandoc -f markdown-auto_identifiers-gfm_auto_identifiers+lists_without_preceding_blankline -t org"
+   t   ; OUTPUT-BUFFER: t means the current buffer
+   t)) ; REPLACE: replace the region with the output
