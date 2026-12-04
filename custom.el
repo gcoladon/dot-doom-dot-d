@@ -103,7 +103,7 @@
       (file+head "roam-pilot/%<%y%m%d_>weekly.org" "#+TITLE: ${title}\12#+TODO: TODO WAIT | DONE\12\12%(gpc/gen-weekly monday-tv)\12")
       :unnarrowed t)
      ("P" "personal monthly" plain "%?" :if-new
-      (file+head "roam-personal/%<%y%m%d_>${slug}.org" "#+TITLE: ${title}\12#+TODO: IDEA TODO NOW BLOCKED | DONE\12\12%(gpc/gen-monthly)\12")
+      (file+head "roam-personal/%<%y%m%d_>monthly.org" "#+TITLE: ${title}\12#+TODO: IDEA TODO NOW BLOCKED | DONE\12\12%(gpc/gen-monthly)\12")
       :unnarrowed t)
      ("n" "ref+noter" plain "%?" :if-new
       (file+head "roam-stem/${citekey}.org" "#+TITLE: %(car (split-string \"${author}\" \",\")) '%(substring \"${year}\" 2 4) - ${title}\12#+ROAM_KEY: cite:${citekey}\12#+ROAM_TAGS:\12\12* %(car (split-string \"${author}\" \",\")) '%(substring \"${year}\" 2 4) - ${title}\12:PROPERTIES:\12:URL: ${url}\12:AUTHOR: ${author-or-editor-abbrev}\12:NOTER_DOCUMENT: ${file}\12:NOTER_PAGE:\12:END:\12** Abstract\12${abstract}\12")
